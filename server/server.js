@@ -6,9 +6,11 @@ const express = require("express");
 const cors = require("cors");
 
 const connectDB = require("./config/db");
-const authRoutes = require("./Routes/authRoutes");
+const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const adminRoutes = require("./routes/adminRoutes");
+const volunteerRoutes = require("./routes/volunteerRoutes");
+const disasterRoutes = require("./routes/disasterRoutes");
 
 const app = express();
 
@@ -22,6 +24,8 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/volunteer", volunteerRoutes);
+app.use("/api/disasters", disasterRoutes);
 
 app.get("/api/health", (req, res) => {
     res.status(200).json({
