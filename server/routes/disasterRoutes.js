@@ -7,18 +7,25 @@ const authorizeRoles = require("../middleware/roleMiddleware");
 
 const {
     createDisaster,
-    getAllDisasters
+    getAllDisasters,
+    getDisasterById,
+    updateDisaster,
+    deleteDisaster
 } = require("../controllers/disasterController");
 
 // Get all disasters (Public)
 router.get("/", getAllDisasters);
 
-// Create disaster (Admin only)
-router.post(
-    "/",
+// Get single disaster by ID (Public)
+router.get("/:id", getDisasterById);
+
+// Update disaster (Admin only)
+// Delete disaster (Admin only)
+router.delete(
+    "/:id",
     protect,
     authorizeRoles("admin"),
-    createDisaster
+    deleteDisaster
 );
 
 module.exports = router;
