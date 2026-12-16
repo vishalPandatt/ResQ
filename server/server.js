@@ -6,11 +6,10 @@ const express = require("express");
 const cors = require("cors");
 
 const connectDB = require("./config/db");
-const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 
-// Middleware
 app.use(cors({
     origin: "http://localhost:5173"
 }));
@@ -18,9 +17,8 @@ app.use(cors({
 app.use(express.json());
 
 // Routes
-app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
 
-// Health check
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
@@ -28,7 +26,6 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Start server
 const startServer = async () => {
     try {
         await connectDB();
@@ -38,6 +35,7 @@ const startServer = async () => {
         app.listen(PORT, () => {
             console.log(`ResQ server running on port ${PORT}`);
         });
+
     } catch (error) {
         console.error("Server startup failed:", error.message);
         process.exit(1);
