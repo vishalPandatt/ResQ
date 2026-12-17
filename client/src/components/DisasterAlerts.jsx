@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 
+import { Link } from "react-router-dom";
 import { getDisasters } from "../services/api";
 import "./DisasterAlerts.css";
 
@@ -37,6 +38,7 @@ function DisasterAlerts() {
     location: "",
   });
 
+  // Fetch disaster reports
   const fetchDisasters = async () => {
     try {
       setLoading(true);
@@ -55,17 +57,19 @@ function DisasterAlerts() {
       setError(
         err.response?.data?.message ||
         err.message ||
-        "Something went wrong."
+        "Something went wrong while fetching alerts."
       );
     } finally {
       setLoading(false);
     }
   };
 
+  // Fetch whenever page or applied filters change
   useEffect(() => {
     fetchDisasters();
   }, [page, appliedFilters]);
 
+  // Handle filter input changes
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
 
@@ -75,11 +79,13 @@ function DisasterAlerts() {
     }));
   };
 
+  // Apply filters
   const applyFilters = () => {
     setPage(1);
     setAppliedFilters({ ...filters });
   };
 
+  // Clear all filters
   const clearFilters = () => {
     const emptyFilters = {
       type: "",
@@ -93,6 +99,7 @@ function DisasterAlerts() {
     setPage(1);
   };
 
+  // Format date
   const formatDate = (date) => {
     if (!date) return "Date unavailable";
 
@@ -108,6 +115,7 @@ function DisasterAlerts() {
     });
   };
 
+  // Severity badge class
   const getSeverityClass = (severity) => {
     const value = severity?.toLowerCase();
 
@@ -118,6 +126,7 @@ function DisasterAlerts() {
     return "low";
   };
 
+  // Status badge class
   const getStatusClass = (status) => {
     const value = status?.toLowerCase();
 
@@ -144,7 +153,10 @@ function DisasterAlerts() {
               <Filter size={19} />
               Filter Disaster Alerts
             </h3>
-            <p>Find disaster reports by type, severity or location.</p>
+
+            <p>
+              Find disaster reports by type, severity or location.
+            </p>
           </div>
 
           {hasFilters && (
@@ -237,6 +249,7 @@ function DisasterAlerts() {
       <div className="alerts-result-heading">
         <div>
           <h3>Disaster Reports</h3>
+
           <p>
             Showing {disasters.length} of matching reports
           </p>
@@ -252,9 +265,10 @@ function DisasterAlerts() {
         </button>
       </div>
 
-      {/* LOADING */}
+      {/* LOADING, ERROR AND RESULTS */}
 
       {loading ? (
+
         <div className="alerts-message">
           <RefreshCw className="loading-icon" size={28} />
           <p>Loading disaster alerts...</p>
@@ -296,67 +310,72 @@ function DisasterAlerts() {
 
             {disasters.map((disaster) => (
 
-              <article
-                className="disaster-card"
+              <Link
+                to={`/disasters/${disaster._id}`}
+                className="disaster-card-link"
                 key={disaster._id}
               >
 
-                <div className="disaster-card-top">
+                <article className="disaster-card">
 
-                  <div className="disaster-type">
-                    <AlertTriangle size={19} />
-                    <span>{disaster.type}</span>
-                  </div>
+                  <div className="disaster-card-top">
 
-                  <span
-                    className={`severity-badge ${getSeverityClass(
-                      disaster.severity
-                    )}`}
-                  >
-                    {disaster.severity}
-                  </span>
+                    <div className="disaster-type">
+                      <AlertTriangle size={19} />
+                      <span>{disaster.type}</span>
+                    </div>
 
-                </div>
-
-                <h3>{disaster.title}</h3>
-
-                <p className="disaster-description">
-                  {disaster.description}
-                </p>
-
-                <div className="disaster-details">
-
-                  <div>
-                    <MapPin size={17} />
-                    <span>{disaster.location}</span>
-                  </div>
-
-                  <div>
-                    <Clock size={17} />
-                    <span>
-                      {formatDate(disaster.createdAt)}
+                    <span
+                      className={`severity-badge ${getSeverityClass(
+                        disaster.severity
+                      )}`}
+                    >
+                      {disaster.severity}
                     </span>
+
                   </div>
 
-                </div>
+                  <h3>{disaster.title}</h3>
 
-                <div className="disaster-card-footer">
+                  <p className="disaster-description">
+                    {disaster.description}
+                  </p>
 
-                  <span
-                    className={`status-badge ${getStatusClass(
-                      disaster.status
-                    )}`}
-                  >
-                    {disaster.status}
-                  </span>
+                  <div className="disaster-details">
 
-                  <span className="report-label">
-                    ResQ Report
-                  </span>
+                    <div>
+                      <MapPin size={17} />
+                      <span>{disaster.location}</span>
+                    </div>
 
-                </div>
+                    <div>
+                      <Clock size={17} />
+                      <span>
+                        {formatDate(disaster.createdAt)}
+                      </span>
+                    </div>
 
-              </article>
+                  </div>
+
+                  <div className="disaster-card-footer">
+
+                    <span
+                      className={`status-badge ${getStatusClass(
+                        disaster.status
+                      )}`}
+                    >
+                      {disaster.status}
+                    </span>
+
+                    <span className="report-label">
+                      ResQ Report
+                    </span>
+
+                  </div>
+
+                </article>
+
+              </Link>
 
             ))}
 
@@ -391,6 +410,8 @@ function DisasterAlerts() {
         </>
 
       )}
+
+      {/* DISCLAIMER */}
 
       <p className="alerts-disclaimer">
         ResQ displays submitted disaster reports.

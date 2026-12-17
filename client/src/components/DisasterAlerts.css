@@ -557,3 +557,18 @@
     font-size: 11px;
   }
 }
+
+.disaster-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.disaster-card-link:hover .disaster-card {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+}
+
+.disaster-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
