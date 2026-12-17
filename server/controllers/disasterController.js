@@ -54,22 +54,20 @@ const createDisaster = async (req, res) => {
 
 const getAllDisasters = async (req, res) => {
     try {
-        const { type, severity, status, location } = req.query;
+        const {
+            type,
+            severity,
+            status,
+            location,
+            page = 1,
+            limit = 10
+        } = req.query;
 
-        // Build dynamic filter
         const filter = {};
 
-        if (type) {
-            filter.type = type.toLowerCase();
-        }
-
-        if (severity) {
-            filter.severity = severity.toLowerCase();
-        }
-
-        if (status) {
-            filter.status = status.toLowerCase();
-        }
+        if (type) filter.type = type.toLowerCase();
+        if (severity) filter.severity = severity.toLowerCase();
+        if (status) filter.status = status.toLowerCase();
 
         if (location) {
             filter.location = {
@@ -78,12 +76,26 @@ const getAllDisasters = async (req, res) => {
             };
         }
 
+        const currentPage = Math.max(1, parseInt(page, 10) || 1);
+        const perPage = Math.min(
+            100,
+            Math.max(1, parseInt(limit, 10) || 10)
+        );
+
+        const skip = (currentPage - 1) * perPage;
+
+        const totalDisasters = await Disaster.countDocuments(filter);
+
         const disasters = await Disaster.find(filter)
-            .sort({ createdAt: -1 });
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(perPage);
 
         return res.status(200).json({
             success: true,
-            totalDisasters: disasters.length,
+            totalDisasters,
+            currentPage,
+            totalPages: Math.ceil(totalDisasters / perPage),
             disasters
         });
 
@@ -96,6 +108,7 @@ const getAllDisasters = async (req, res) => {
         });
     }
 };
+
 
 
 
@@ -249,10 +262,284 @@ const deleteDisaster = async (req, res) => {
 };
 
 
+const getDisasterStats = async (req, res) => {
+    try {
+        const [
+            totalDisasters,
+            activeDisasters,
+            resolvedDisasters,
+            severityStats,
+            typeStats
+        ] = await Promise.all([
+            Disaster.countDocuments(),
+
+            Disaster.countDocuments({ status: "active" }),
+
+            Disaster.countDocuments({ status: "resolved" }),
+
+            Disaster.aggregate([
+                {
+                    $group: {
+                        _id: "$severity",
+                        count: { $sum: 1 }
+                    }
+                }
+            ]),
+
+            Disaster.aggregate([
+                {
+                    $group: {
+                        _id: "$type",
+                        count: { $sum: 1 }
+                    }
+                }
+            ])
+        ]);
+
+        return res.status(200).json({
+            success: true,
+            statistics: {
+                totalDisasters,
+                activeDisasters,
+                resolvedDisasters,
+                severityStats,
+                typeStats
+            }
+        });
+
+    } catch (error) {
+        console.error("Disaster statistics error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        });
+    }
+};
+
+
+const createDisasterReport = async (req, res) => {
+    try {
+        const {
+            title,
+            description,
+            type,
+            severity,
+            location
+        } = req.body;
+
+        // Validate required fields
+        if (!title || !description || !type || !severity || !location) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide all required fields"
+            });
+        }
+
+        // Create report
+        const disaster = await Disaster.create({
+            title,
+            description,
+            type,
+            severity,
+            location,
+            status: "reported",
+            reportedBy: req.user.id
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "Disaster report submitted successfully. Waiting for admin verification.",
+            disaster
+        });
+
+    } catch (error) {
+        console.error("Create disaster report error:", error);
+
+        if (error.name === "ValidationError") {
+            return res.status(400).json({
+                success: false,
+                message: error.message
+            });
+        }
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        });
+    }
+};
+
+
+const approveDisasterReport = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const disaster = await Disaster.findById(id);
+
+        if (!disaster) {
+            return res.status(404).json({
+                success: false,
+                message: "Disaster report not found"
+            });
+        }
+
+        // Only pending reports can be approved
+        if (disaster.status !== "reported") {
+            return res.status(400).json({
+                success: false,
+                message: "This report is not pending approval"
+            });
+        }
+
+        // Approve the report
+        disaster.status = "active";
+
+        await disaster.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Disaster report approved successfully",
+            disaster
+        });
+
+    } catch (error) {
+        console.error("Approve disaster report error:", error);
+
+        if (error.name === "CastError") {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid disaster report ID"
+            });
+        }
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        });
+    }
+};
+
+
+const getPendingDisasterReports = async (req, res) => {
+    try {
+        const reports = await Disaster.find({
+            status: "reported"
+        })
+            .populate("reportedBy", "name email")
+            .sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            success: true,
+            totalReports: reports.length,
+            reports
+        });
+
+    } catch (error) {
+        console.error("Get pending reports error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        });
+    }
+};
+
+
+const rejectDisasterReport = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { rejectionReason } = req.body;
+
+        // Validate rejection reason
+        if (!rejectionReason || !rejectionReason.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "Rejection reason is required"
+            });
+        }
+
+        // Find disaster report
+        const disaster = await Disaster.findById(id);
+
+        if (!disaster) {
+            return res.status(404).json({
+                success: false,
+                message: "Disaster report not found"
+            });
+        }
+
+        // Only pending reports can be rejected
+        if (disaster.status !== "reported") {
+            return res.status(400).json({
+                success: false,
+                message: "Only pending reports can be rejected"
+            });
+        }
+
+        // Update report
+        disaster.status = "rejected";
+        disaster.rejectionReason = rejectionReason.trim();
+
+        await disaster.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Disaster report rejected successfully",
+            disaster
+        });
+
+    } catch (error) {
+        console.error("Reject disaster report error:", error);
+
+        if (error.name === "CastError") {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid disaster report ID"
+            });
+        }
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        });
+    }
+};
+
+
+const getMyDisasterReports = async (req, res) => {
+    try {
+        const reports = await Disaster.find({
+            reportedBy: req.user.id
+        }).sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            success: true,
+            totalReports: reports.length,
+            reports
+        });
+
+    } catch (error) {
+        console.error("Get my disaster reports error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        });
+    }
+};
+
+
 module.exports = {
     createDisaster,
     getAllDisasters,
     getDisasterById,
     updateDisaster,
-    deleteDisaster
+    deleteDisaster,
+    getDisasterStats,
+    createDisasterReport,
+    approveDisasterReport,
+    getPendingDisasterReports,
+    rejectDisasterReport,
+    getMyDisasterReports
 };

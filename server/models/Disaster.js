@@ -42,9 +42,23 @@ const disasterSchema = new mongoose.Schema(
             trim: true
         },
 
+        reportedBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: function () {
+                return this.status === "reported";
+            }
+        },
+
+        rejectionReason: {
+            type: String,
+            trim: true,
+            default: null
+        },
+
         status: {
             type: String,
-            enum: ["active", "resolved"],
+            enum: ["reported", "active", "resolved", "rejected"],
             default: "active"
         }
     },
