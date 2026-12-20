@@ -9,10 +9,11 @@ import {
   HeartHandshake,
   CloudLightning,
   Newspaper,
-  BookOpen,
-  Users,
   Activity,
+  PlusCircle,
 } from "lucide-react";
+
+import { Link } from "react-router-dom";
 
 import "./Home.css";
 import DisasterAlerts from "../components/DisasterAlerts";
@@ -23,7 +24,6 @@ function Home() {
       {/* HERO */}
       <section className="hero-section">
         <div className="resq-container hero-grid">
-
           <div className="hero-content">
             <div className="hero-label">
               <Radio size={16} />
@@ -106,14 +106,12 @@ function Home() {
               </p>
             </div>
           </div>
-
         </div>
       </section>
 
       {/* FEATURES */}
       <section className="features-section" id="about">
         <div className="resq-container">
-
           <div className="section-heading">
             <span>WHY RESQ?</span>
             <h2>Preparedness Makes a Difference</h2>
@@ -150,19 +148,26 @@ function Home() {
       </section>
 
       {/* DISASTER ALERTS */}
-<section className="content-section" id="alerts">
-  <div className="resq-container">
+      <section className="content-section" id="alerts">
+        <div className="resq-container">
 
-    <SectionTitle
-      eyebrow="STAY INFORMED"
-      title="Latest Disaster Alerts"
-      description="Stay updated with disaster reports, their severity and affected locations."
-    />
+          {/* REPORT DISASTER BUTTON */}
+          <div className="report-disaster-link">
+            <Link to="/report-disaster">
+              <PlusCircle size={18} />
+              Report a Disaster
+            </Link>
+          </div>
 
-    <DisasterAlerts />
+          <SectionTitle
+            eyebrow="STAY INFORMED"
+            title="Latest Disaster Alerts"
+            description="Stay updated with disaster reports, their severity and affected locations."
+          />
 
-  </div>
-</section>
+          <DisasterAlerts />
+        </div>
+      </section>
 
       {/* DISASTER NEWS */}
       <section className="content-section news-section" id="news">

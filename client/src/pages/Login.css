@@ -110,3 +110,46 @@
     padding: 26px 20px;
   }
 }
+
+/* FULL-WIDTH REPORT DISASTER BUTTON */
+
+.report-disaster-link {
+  width: 100%;
+  display: flex;
+  margin-bottom: 24px;
+}
+
+.report-disaster-link a {
+  width: 100%;
+  min-height: 94px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 30px;
+
+  background: #f97316;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.report-disaster-link a:hover {
+  background: #ea580c;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .report-disaster-link a {
+    min-height: 70px;
+    padding: 18px;
+    font-size: 15px;
+  }
+}
