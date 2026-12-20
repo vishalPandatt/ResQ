@@ -10,6 +10,9 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
+import UserDashboard from "./pages/UserDashboard";
+import ReportDisaster from "./pages/ReportDisaster";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function App() {
   return (
@@ -27,6 +30,15 @@ function App() {
           {/* User Protected Routes */}
           <Route element={<ProtectedRoute allowedRoles={["user", "admin"]} />}>
             {/* We'll add user-only pages here */}
+            <Route
+                path="/dashboard"
+                element={<UserDashboard />}
+              />
+              <Route path="/report-disaster" element={<ReportDisaster />} />
+          </Route>
+          {/* Admin Protected Routes */}
+          <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
           </Route>
 
           {/* Admin Protected Routes */}
