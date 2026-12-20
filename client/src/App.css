@@ -182,3 +182,13 @@
     border-right-color: var(--border);
   }
 }
+
+.route-loading {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #123b68;
+  font-size: 18px;
+  font-weight: 600;
+}

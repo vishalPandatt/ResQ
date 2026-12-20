@@ -110,3 +110,44 @@
     width: calc(100% - 32px);
   }
 }
+
+
+.nav-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #123b68;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.nav-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #fff;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-logout:hover {
+  background: #fef2f2;
+}
+
+.nav-section-link {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-section-link:hover {
+  color: #2563eb;
+}
