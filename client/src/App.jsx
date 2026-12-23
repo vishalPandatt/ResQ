@@ -1,10 +1,8 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
 import { AuthProvider } from "./context/AuthContext";
 import MainLayout from "./layouts/MainLayout";
 
-// Pages
 import Home from "./pages/Home";
 import DisasterDetails from "./pages/DisasterDetails";
 import Login from "./pages/Login";
@@ -13,8 +11,9 @@ import UserDashboard from "./pages/UserDashboard";
 import ReportDisaster from "./pages/ReportDisaster";
 import AdminDashboard from "./pages/AdminDashboard";
 import ManageDisasters from "./pages/ManageDisasters";
+import VolunteerDashboard from "./pages/VolunteerDashboard";
+import ManageAssignments from "./pages/ManageAssignments";
 
-// Route Protection
 import ProtectedRoute from "./routes/ProtectedRoute";
 
 function App() {
@@ -42,10 +41,26 @@ function App() {
             <Route path="/report-disaster" element={<ReportDisaster />} />
           </Route>
 
-          {/* ADMIN ONLY ROUTES */}
-          <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+          {/* VOLUNTEER ONLY */}
+          <Route
+            element={<ProtectedRoute allowedRoles={["volunteer"]} />}
+          >
+            <Route
+              path="/volunteer/dashboard"
+              element={<VolunteerDashboard />}
+            />
+          </Route>
+
+          {/* ADMIN ONLY */}
+          <Route
+            element={<ProtectedRoute allowedRoles={["admin"]} />}
+          >
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
             <Route path="/admin/disasters" element={<ManageDisasters />} />
+            <Route
+              path="/admin/assignments"
+              element={<ManageAssignments />}
+            />
           </Route>
         </Routes>
       </BrowserRouter>

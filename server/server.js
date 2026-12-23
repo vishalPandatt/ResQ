@@ -11,6 +11,7 @@ const userRoutes = require("./routes/userRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const volunteerRoutes = require("./routes/volunteerRoutes");
 const disasterRoutes = require("./routes/disasterRoutes");
+const assignmentRoutes = require("./routes/assignmentRoutes");
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/volunteer", volunteerRoutes);
 app.use("/api/disasters", disasterRoutes);
+app.use("/api/assignments", assignmentRoutes);
 
 app.get("/api/health", (req, res) => {
     res.status(200).json({
