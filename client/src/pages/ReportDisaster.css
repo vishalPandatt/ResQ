@@ -169,3 +169,90 @@
     font-size: 24px;
   }
 }
+
+/* ================================
+   LOCATION PICKER ADDITIONS
+   Existing report styles preserved
+================================ */
+
+/* Location Picker Button */
+
+.open-location-picker-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #123b68;
+  background: #ffffff;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.open-location-picker-btn svg {
+  color: #ea580c;
+}
+
+.open-location-picker-btn:hover {
+  border-color: #ea580c;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.08);
+}
+
+/* Location Helper Text */
+
+.location-input-hint {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Selected Location */
+
+.selected-location-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  color: #15803d;
+}
+
+.selected-location-message > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.selected-location-message strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.selected-location-message span {
+  color: #475569;
+  font-size: 12px;
+}
+
+/* ================================
+   RESPONSIVE LOCATION PICKER
+================================ */
+
+@media (max-width: 600px) {
+  .open-location-picker-btn {
+    padding: 12px;
+  }
+
+  .selected-location-message {
+    align-items: flex-start;
+  }
+}

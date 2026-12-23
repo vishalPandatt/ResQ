@@ -1,8 +1,14 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AlertTriangle, Send } from "lucide-react";
+import {
+  AlertTriangle,
+  Send,
+  MapPin,
+  CheckCircle,
+} from "lucide-react";
 import api from "../services/api";
+import LocationPicker from "../components/LocationPicker";
 import "./ReportDisaster.css";
 
 function ReportDisaster() {
@@ -14,19 +20,36 @@ function ReportDisaster() {
     severity: "",
     location: "",
     description: "",
+    latitude: null,
+    longitude: null,
   });
 
+  const [showLocationPicker, setShowLocationPicker] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  // Handle normal form inputs
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
+  // Receive address and coordinates from LocationPicker
+  const handleLocationSelect = (selectedLocation) => {
+    setFormData((prev) => ({
+      ...prev,
+      location: selectedLocation.address || prev.location,
+      latitude: selectedLocation.latitude,
+      longitude: selectedLocation.longitude,
+    }));
+
+    setShowLocationPicker(false);
+  };
+
+  // Submit disaster report
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -38,7 +61,8 @@ function ReportDisaster() {
       const response = await api.post("/disasters/report", formData);
 
       setSuccess(
-        response.data.message || "Disaster report submitted successfully."
+        response.data.message ||
+          "Disaster report submitted successfully."
       );
 
       setFormData({
@@ -47,11 +71,15 @@ function ReportDisaster() {
         severity: "",
         location: "",
         description: "",
+        latitude: null,
+        longitude: null,
       });
+
+      setShowLocationPicker(false);
     } catch (err) {
       setError(
         err.response?.data?.message ||
-        "Failed to submit report. Please try again."
+          "Failed to submit report. Please try again."
       );
     } finally {
       setLoading(false);
@@ -61,12 +89,14 @@ function ReportDisaster() {
   return (
     <div className="report-page">
       <div className="report-container">
+
         <div className="report-heading">
           <div className="report-icon">
             <AlertTriangle size={28} />
           </div>
 
           <h1>Report a Disaster</h1>
+
           <p>
             Help your community stay safe. Share accurate information
             about a disaster in your area.
@@ -77,8 +107,10 @@ function ReportDisaster() {
         {success && <div className="report-success">{success}</div>}
 
         <form onSubmit={handleSubmit} className="report-form">
+
           <div className="form-group">
             <label htmlFor="title">Disaster Title</label>
+
             <input
               id="title"
               type="text"
@@ -93,6 +125,7 @@ function ReportDisaster() {
           <div className="form-row">
             <div className="form-group">
               <label htmlFor="type">Disaster Type</label>
+
               <select
                 id="type"
                 name="type"
@@ -114,6 +147,7 @@ function ReportDisaster() {
 
             <div className="form-group">
               <label htmlFor="severity">Severity</label>
+
               <select
                 id="severity"
                 name="severity"
@@ -131,7 +165,8 @@ function ReportDisaster() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="location">Location</label>
+            <label htmlFor="location">Location / Affected Area</label>
+
             <input
               id="location"
               type="text"
@@ -141,10 +176,71 @@ function ReportDisaster() {
               onChange={handleChange}
               required
             />
+
+            <p className="location-input-hint">
+              Enter the readable area or city name. Select its exact
+              position using the map below.
+            </p>
+          </div>
+
+          <div className="form-group">
+            <label>Exact Location on Map</label>
+
+            <button
+              type="button"
+              className="open-location-picker-btn"
+              onClick={() =>
+                setShowLocationPicker((prev) => !prev)
+              }
+            >
+              <MapPin size={18} />
+
+              {showLocationPicker
+                ? "Close Location Picker"
+                : formData.latitude !== null
+                  ? "Change Selected Location"
+                  : "Choose Location on Map"}
+            </button>
+
+            {showLocationPicker && (
+              <LocationPicker
+                initialLocation={
+                  formData.latitude !== null
+                    ? {
+                        latitude: formData.latitude,
+                        longitude: formData.longitude,
+                        address: formData.location,
+                      }
+                    : null
+                }
+                onSelect={handleLocationSelect}
+              />
+            )}
+
+            {formData.latitude !== null &&
+              formData.longitude !== null && (
+                <div className="selected-location-message">
+                  <CheckCircle size={17} />
+
+                  <div>
+                    <strong>Location selected</strong>
+
+                    <span>
+                      {formData.location ||
+                        "Address not available"}
+                    </span>
+
+                    <span>
+                      {formData.latitude}, {formData.longitude}
+                    </span>
+                  </div>
+                </div>
+              )}
           </div>
 
           <div className="form-group">
             <label htmlFor="description">Description</label>
+
             <textarea
               id="description"
               name="description"
@@ -172,6 +268,7 @@ function ReportDisaster() {
           >
             Cancel
           </button>
+
         </form>
       </div>
     </div>
