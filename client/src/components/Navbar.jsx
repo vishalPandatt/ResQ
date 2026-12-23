@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   PlusCircle,
 } from "lucide-react";
+
 import { useAuth } from "../context/AuthContext";
 import "./Navbar.css";
 
@@ -24,8 +25,9 @@ function Navbar() {
   const links = [
     { name: "Home", href: "/" },
     { name: "About", href: "/#about" },
-    { name: "Safety Guides", href: "/#safety" },
+    { name: "Safety Guides", href: "/safety-guides" },
     { name: "Disaster News", href: "/#news" },
+    { name: "Emergency Contacts", href: "/emergency-contacts" },
   ];
 
   const dashboardRoutes = {
@@ -38,29 +40,37 @@ function Navbar() {
 
   const canReportDisaster = ["user", "volunteer"].includes(user?.role);
 
+  // NAVIGATION HANDLER
   const handleNavigation = (href) => {
     setIsOpen(false);
     setProfileOpen(false);
 
+    // Home page
     if (href === "/") {
       navigate("/");
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
+    // Normal page navigation
+    if (!href.includes("#")) {
+      navigate(href);
+      return;
+    }
+
+    // Homepage section navigation
     const sectionId = href.split("#")[1];
 
-    if (sectionId) {
-      if (window.location.pathname === "/") {
-        document.getElementById(sectionId)?.scrollIntoView({
-          behavior: "smooth",
-        });
-      } else {
-        navigate(href);
-      }
+    if (window.location.pathname === "/") {
+      document.getElementById(sectionId)?.scrollIntoView({
+        behavior: "smooth",
+      });
+    } else {
+      navigate(href);
     }
   };
 
+  // LOGOUT HANDLER
   const handleLogout = () => {
     logout();
     setIsOpen(false);
@@ -68,6 +78,7 @@ function Navbar() {
     navigate("/");
   };
 
+  // DASHBOARD NAVIGATION
   const handleProfileNavigation = () => {
     setProfileOpen(false);
     setIsOpen(false);
@@ -77,6 +88,7 @@ function Navbar() {
     }
   };
 
+  // REPORT DISASTER NAVIGATION
   const handleReportNavigation = () => {
     setProfileOpen(false);
     setIsOpen(false);
@@ -86,6 +98,7 @@ function Navbar() {
   return (
     <header className="navbar">
       <nav className="nav-container">
+
         {/* LOGO */}
         <Link to="/" className="nav-logo">
           <ShieldCheck size={30} />
@@ -140,7 +153,7 @@ function Navbar() {
                     </button>
                   )}
 
-                  {/* REPORT DISASTER - USER AND VOLUNTEER */}
+                  {/* REPORT DISASTER */}
                   {canReportDisaster && (
                     <button
                       className="profile-dropdown-link"
@@ -192,6 +205,7 @@ function Navbar() {
       {/* MOBILE MENU */}
       {isOpen && (
         <div className="mobile-menu">
+
           {links.map((link) => (
             <button
               key={link.name}
@@ -232,14 +246,20 @@ function Navbar() {
               )}
 
               {/* MOBILE LOGOUT */}
-              <button className="nav-logout" onClick={handleLogout}>
+              <button
+                className="nav-logout"
+                onClick={handleLogout}
+              >
                 <LogOut size={17} />
                 Logout
               </button>
             </>
           ) : (
             <>
-              <Link to="/login" onClick={() => setIsOpen(false)}>
+              <Link
+                to="/login"
+                onClick={() => setIsOpen(false)}
+              >
                 Login
               </Link>
 

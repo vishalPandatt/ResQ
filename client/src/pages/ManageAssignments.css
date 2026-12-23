@@ -391,3 +391,65 @@
     gap: 12px;
   }
 }
+
+
+/* ASSIGNMENT FILTERS */
+
+.assignment-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.assignment-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.assignment-filter-btn:hover {
+  color: #ea580c;
+  border-color: #ea580c;
+}
+
+.assignment-filter-btn.active {
+  color: #ffffff;
+  background: #123b68;
+  border-color: #123b68;
+}
+
+.assignment-filter-btn span {
+  min-width: 21px;
+  padding: 3px 6px;
+  color: #475569;
+  background: #f1f5f9;
+  border-radius: 20px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.assignment-filter-btn.active span {
+  color: #ffffff;
+  background: #ea580c;
+}
+
+@media (max-width: 650px) {
+  .assignment-filters {
+    gap: 8px;
+  }
+
+  .assignment-filter-btn {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+}

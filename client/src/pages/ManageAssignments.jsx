@@ -18,6 +18,8 @@ function ManageAssignments() {
   const [volunteers, setVolunteers] = useState([]);
   const [assignments, setAssignments] = useState([]);
 
+  const [activeFilter, setActiveFilter] = useState("all");
+
   const [formData, setFormData] = useState({
     disasterId: "",
     volunteerId: "",
@@ -123,6 +125,11 @@ function ManageAssignments() {
       setUpdatingId(null);
     }
   };
+
+  const filteredAssignments = assignments.filter((assignment) => {
+    if (activeFilter === "all") return true;
+    return assignment.status === activeFilter;
+  });
 
   if (loading) {
     return (
@@ -242,19 +249,53 @@ function ManageAssignments() {
             <ClipboardList size={23} />
             <div>
               <h2>All Assignments</h2>
-              <p>{assignments.length} total assignments</p>
+              <p>
+                {filteredAssignments.length} of {assignments.length} assignments
+              </p>
             </div>
           </div>
 
-          {assignments.length === 0 ? (
+          {/* ASSIGNMENT FILTERS */}
+          <div className="assignment-filters">
+            {[
+              { label: "All Assignments", value: "all" },
+              { label: "Pending", value: "assigned" },
+              { label: "In Progress", value: "in-progress" },
+              { label: "Completed", value: "completed" },
+            ].map((filter) => (
+              <button
+                key={filter.value}
+                type="button"
+                className={`assignment-filter-btn ${
+                  activeFilter === filter.value ? "active" : ""
+                }`}
+                onClick={() => setActiveFilter(filter.value)}
+              >
+                {filter.label}
+                <span>
+                  {filter.value === "all"
+                    ? assignments.length
+                    : assignments.filter(
+                        (assignment) => assignment.status === filter.value
+                      ).length}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {filteredAssignments.length === 0 ? (
             <div className="assignment-empty">
               <Users size={35} />
-              <h3>No assignments yet</h3>
-              <p>New volunteer assignments will appear here.</p>
+              <h3>No assignments found</h3>
+              <p>
+                {activeFilter === "all"
+                  ? "New volunteer assignments will appear here."
+                  : "There are no assignments with this status."}
+              </p>
             </div>
           ) : (
             <div className="assignment-list">
-              {assignments.map((assignment) => (
+              {filteredAssignments.map((assignment) => (
                 <article
                   className="assignment-card"
                   key={assignment._id}

@@ -22,6 +22,7 @@ function UserDashboard() {
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [activeFilter, setActiveFilter] = useState("all");
 
   useEffect(() => {
     const fetchReports = async () => {
@@ -44,12 +45,15 @@ function UserDashboard() {
   }, []);
 
   const totalReports = reports.length;
+
   const pendingReports = reports.filter(
     (report) => report.status === "reported"
   ).length;
+
   const approvedReports = reports.filter(
     (report) => report.status === "active"
   ).length;
+
   const rejectedReports = reports.filter(
     (report) => report.status === "rejected"
   ).length;
@@ -80,6 +84,26 @@ function UserDashboard() {
       color: "red",
     },
   ];
+
+  const filters = [
+    { label: "All Reports", value: "all" },
+    { label: "Pending", value: "reported" },
+    { label: "Approved", value: "active" },
+    { label: "Rejected", value: "rejected" },
+  ];
+
+  const filteredReports = reports.filter((report) => {
+    if (activeFilter === "all") return true;
+    return report.status === activeFilter;
+  });
+
+  const getFilterCount = (filterValue) => {
+    if (filterValue === "all") return totalReports;
+
+    return reports.filter(
+      (report) => report.status === filterValue
+    ).length;
+  };
 
   return (
     <div className="user-dashboard">
@@ -141,43 +165,72 @@ function UserDashboard() {
             </Link>
           </div>
         ) : (
-          <div className="reports-list">
-            {reports.map((report) => (
-              <div className="user-report-card" key={report._id}>
-                <div className="report-card-top">
-                  <h3>{report.title}</h3>
+          <>
+            {/* REPORT FILTERS */}
+            <div className="report-filters">
+              {filters.map((filter) => (
+                <button
+                  key={filter.value}
+                  type="button"
+                  className={`report-filter-btn ${
+                    activeFilter === filter.value ? "active" : ""
+                  }`}
+                  onClick={() => setActiveFilter(filter.value)}
+                >
+                  {filter.label}
+                  <span>{getFilterCount(filter.value)}</span>
+                </button>
+              ))}
+            </div>
 
-                  <span
-                    className={`report-status ${report.status}`}
-                  >
-                    {report.status}
-                  </span>
-                </div>
+            <p className="filtered-report-count">
+              Showing {filteredReports.length} of {totalReports} reports
+            </p>
 
-                <p className="report-description">
-                  {report.description}
-                </p>
-
-                <div className="report-meta">
-                  <span>
-                    <MapPin size={15} />
-                    {report.location}
-                  </span>
-
-                  <span>
-                    <CalendarDays size={15} />
-                    {new Date(report.createdAt).toLocaleDateString()}
-                  </span>
-                </div>
-
-                {report.rejectionReason && (
-                  <p className="rejection-reason">
-                    Reason: {report.rejectionReason}
-                  </p>
-                )}
+            {filteredReports.length === 0 ? (
+              <div className="empty-reports filtered-empty">
+                <FileText size={35} />
+                <h3>No reports found</h3>
+                <p>You don't have any reports with this status.</p>
               </div>
-            ))}
-          </div>
+            ) : (
+              <div className="reports-list">
+                {filteredReports.map((report) => (
+                  <div className="user-report-card" key={report._id}>
+                    <div className="report-card-top">
+                      <h3>{report.title}</h3>
+
+                      <span className={`report-status ${report.status}`}>
+                        {report.status}
+                      </span>
+                    </div>
+
+                    <p className="report-description">
+                      {report.description}
+                    </p>
+
+                    <div className="report-meta">
+                      <span>
+                        <MapPin size={15} />
+                        {report.location}
+                      </span>
+
+                      <span>
+                        <CalendarDays size={15} />
+                        {new Date(report.createdAt).toLocaleDateString()}
+                      </span>
+                    </div>
+
+                    {report.rejectionReason && (
+                      <p className="rejection-reason">
+                        Reason: {report.rejectionReason}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
         )}
       </section>
     </div>

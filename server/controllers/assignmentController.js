@@ -155,15 +155,18 @@ const updateAssignmentStatus = async (req, res) => {
     }
 
     // Volunteers can update only their own assignments.
-    if (
-      !isAdmin &&
-      assignment.volunteer.toString() !== req.user.id
-    ) {
-      return res.status(403).json({
-        success: false,
-        message: "You are not authorized to update this assignment.",
-      });
-    }
+    const loggedInUserId = (
+  req.user.id || req.user._id
+).toString();
+
+const assignedVolunteerId = assignment.volunteer.toString();
+
+if (!isAdmin && assignedVolunteerId !== loggedInUserId) {
+  return res.status(403).json({
+    success: false,
+    message: "You are not authorized to update this assignment.",
+  });
+}
 
     // Volunteers cannot change a completed assignment.
     if (!isAdmin && assignment.status === "completed") {

@@ -1,0 +1,649 @@
+
+/* MAIN PAGE */
+
+.emergency-page {
+  min-height: 80vh;
+  background: #f8fafc;
+}
+
+/* HERO SECTION */
+
+.emergency-hero {
+  padding: 75px 24px;
+  color: #ffffff;
+  background: linear-gradient(120deg, #0f2744, #123b68);
+}
+
+.emergency-hero-content {
+  max-width: 1152px;
+  margin: auto;
+}
+
+.emergency-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fdba74;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.emergency-hero h1 {
+  max-width: 750px;
+  margin-top: 20px;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.2;
+}
+
+.emergency-hero h1 span {
+  color: #fb923c;
+}
+
+.emergency-hero-content > p {
+  max-width: 650px;
+  margin-top: 16px;
+  color: #dbeafe;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.emergency-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.emergency-call-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 21px;
+  color: #ffffff;
+  background: #ea580c;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.emergency-call-main:hover {
+  background: #c2410c;
+}
+
+.emergency-available {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #dbeafe;
+  font-size: 12px;
+}
+
+.available-dot {
+  width: 9px;
+  height: 9px;
+  background: #4ade80;
+  border-radius: 50%;
+}
+
+/* MAIN CONTAINER */
+
+.emergency-container {
+  width: min(100% - 48px, 1152px);
+  margin: auto;
+  padding: 45px 0 70px;
+}
+
+/* QUICK EMERGENCY PANEL */
+
+.emergency-quick-panel {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 21px 23px;
+  margin-bottom: 42px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+}
+
+.quick-panel-icon {
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ea580c;
+  background: #ffedd5;
+  border-radius: 10px;
+}
+
+.quick-panel-content {
+  flex: 1;
+}
+
+.quick-panel-content h2 {
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.quick-panel-content p {
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.quick-call-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 17px;
+  color: #ffffff;
+  background: #ea580c;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quick-call-button:hover {
+  background: #c2410c;
+}
+
+/* SECTION HEADING */
+
+.emergency-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.emergency-heading > div:first-child > span {
+  color: #ea580c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.emergency-heading h2 {
+  margin-top: 8px;
+  color: #0f172a;
+  font-size: 26px;
+}
+
+.emergency-heading p {
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.emergency-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  color: #123b68;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* SEARCH BAR */
+
+.emergency-search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+  height: 49px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  color: #64748b;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.emergency-search-wrapper:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.emergency-search-wrapper input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  color: #0f172a;
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+}
+
+.emergency-search-wrapper input::placeholder {
+  color: #94a3b8;
+}
+
+.emergency-clear-search {
+  padding: 5px;
+  color: #2563eb;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* CATEGORY FILTERS */
+
+.emergency-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 20px 0 28px;
+}
+
+.emergency-category-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.emergency-category-btn:hover {
+  color: #123b68;
+  border-color: #123b68;
+}
+
+.emergency-category-btn.active {
+  color: #ffffff;
+  background: #123b68;
+  border-color: #123b68;
+}
+
+.emergency-category-btn span {
+  padding: 3px 6px;
+  color: #475569;
+  background: #f1f5f9;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.emergency-category-btn.active span {
+  color: #ffffff;
+  background: #ea580c;
+}
+
+/* RESULTS HEADING */
+
+.emergency-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.emergency-results-heading h3 {
+  color: #0f172a;
+  font-size: 17px;
+}
+
+.emergency-results-heading span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* CONTACT CARDS */
+
+.emergency-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.emergency-contact-card {
+  position: relative;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.emergency-contact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(15, 23, 42, 0.07);
+}
+
+.emergency-contact-card.primary-contact {
+  border-color: #93c5fd;
+  background: linear-gradient(145deg, #ffffff, #f8fbff);
+}
+
+.emergency-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.emergency-contact-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.emergency-contact-icon.blue {
+  color: #2563eb;
+  background: #dbeafe;
+}
+
+.emergency-contact-icon.orange {
+  color: #ea580c;
+  background: #ffedd5;
+}
+
+.emergency-contact-icon.green {
+  color: #16a34a;
+  background: #dcfce7;
+}
+
+.emergency-contact-icon.red {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.emergency-contact-icon.purple {
+  color: #7c3aed;
+  background: #ede9fe;
+}
+
+.emergency-contact-icon.cyan {
+  color: #0891b2;
+  background: #cffafe;
+}
+
+.primary-contact-label {
+  padding: 6px 9px;
+  color: #1d4ed8;
+  background: #dbeafe;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.emergency-contact-category {
+  color: #ea580c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.emergency-contact-card h3 {
+  margin-top: 7px;
+  color: #0f172a;
+  font-size: 17px;
+}
+
+.emergency-contact-description {
+  min-height: 42px;
+  margin-top: 9px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* CONTACT ACTIONS */
+
+.emergency-contact-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 19px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.emergency-contact-footer > strong {
+  color: #123b68;
+  font-size: 23px;
+}
+
+.emergency-contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.emergency-copy-button {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.emergency-copy-button:hover {
+  color: #123b68;
+  border-color: #123b68;
+}
+
+.emergency-call-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  color: #ffffff;
+  background: #123b68;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.emergency-call-button:hover {
+  background: #1e4d7d;
+}
+
+.emergency-copied-message {
+  margin-top: 9px;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* NO RESULTS */
+
+.emergency-no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 230px;
+  padding: 25px;
+  color: #64748b;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.emergency-no-results > svg {
+  color: #ea580c;
+}
+
+.emergency-no-results h3 {
+  color: #0f172a;
+  font-size: 17px;
+}
+
+.emergency-no-results p {
+  font-size: 13px;
+}
+
+.emergency-no-results button {
+  margin-top: 7px;
+  padding: 9px 15px;
+  color: #ffffff;
+  background: #123b68;
+  border: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* IMPORTANT REMINDER */
+
+.emergency-reminder {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 30px;
+  padding: 22px;
+  color: #123b68;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+}
+
+.emergency-reminder-icon {
+  flex-shrink: 0;
+}
+
+.emergency-reminder h3 {
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.emergency-reminder ul {
+  padding-left: 18px;
+}
+
+.emergency-reminder li {
+  margin-bottom: 7px;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.emergency-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.emergency-disclaimer svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #123b68;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .emergency-hero {
+    padding: 52px 22px;
+  }
+
+  .emergency-container {
+    width: min(100% - 32px, 1152px);
+    padding-top: 32px;
+  }
+
+  .emergency-quick-panel {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 18px;
+    margin-bottom: 32px;
+  }
+
+  .quick-panel-content {
+    min-width: 180px;
+  }
+
+  .quick-call-button {
+    width: 100%;
+  }
+
+  .emergency-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .emergency-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-contact-card {
+    padding: 19px;
+  }
+
+  .emergency-contact-description {
+    min-height: auto;
+  }
+
+  .emergency-reminder {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .emergency-hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .emergency-categories {
+    gap: 7px;
+  }
+
+  .emergency-category-btn {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .emergency-contact-footer > strong {
+    font-size: 20px;
+  }
+}

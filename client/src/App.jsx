@@ -13,6 +13,8 @@ import AdminDashboard from "./pages/AdminDashboard";
 import ManageDisasters from "./pages/ManageDisasters";
 import VolunteerDashboard from "./pages/VolunteerDashboard";
 import ManageAssignments from "./pages/ManageAssignments";
+import SafetyGuides from "./pages/SafetyGuides";
+import EmergencyContacts from "./pages/EmergencyContacts";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 
@@ -27,6 +29,8 @@ function App() {
             <Route path="/disasters/:id" element={<DisasterDetails />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/safety-guides" element={<SafetyGuides />} />
+            <Route path="/emergency-contacts" element={<EmergencyContacts />} />
           </Route>
 
           {/* USER, ADMIN AND VOLUNTEER ROUTES */}
