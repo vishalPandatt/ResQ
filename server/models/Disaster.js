@@ -60,7 +60,17 @@ const disasterSchema = new mongoose.Schema(
             type: String,
             enum: ["reported", "active", "resolved", "rejected"],
             default: "active"
-        }
+        },
+
+        latitude: {
+        type: Number,
+        default: null,
+        },
+        
+        longitude: {
+        type: Number,
+        default: null,
+        },
     },
     {
         timestamps: true

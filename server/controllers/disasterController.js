@@ -9,8 +9,10 @@ const createDisaster = async (req, res) => {
             description,
             type,
             severity,
-            location
-        } = req.body;
+            location,
+            latitude,
+            longitude,
+            } = req.body;
 
         if (!title || !description || !type || !severity || !location) {
             return res.status(400).json({
@@ -24,8 +26,11 @@ const createDisaster = async (req, res) => {
             description,
             type,
             severity,
-            location
-        });
+            location,
+            latitude,
+            longitude,
+            reportedBy: req.user._id,
+            });
 
         return res.status(201).json({
             success: true,
@@ -325,7 +330,9 @@ const createDisasterReport = async (req, res) => {
             description,
             type,
             severity,
-            location
+            location,
+            latitude,
+            longitude,
         } = req.body;
 
         // Validate required fields
@@ -337,12 +344,14 @@ const createDisasterReport = async (req, res) => {
         }
 
         // Create report
-        const disaster = await Disaster.create({
+                const disaster = await Disaster.create({
             title,
             description,
             type,
             severity,
             location,
+            latitude,
+            longitude,
             status: "reported",
             reportedBy: req.user.id
         });

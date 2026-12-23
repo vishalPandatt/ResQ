@@ -19,6 +19,8 @@
   import DisasterAlerts from "../components/DisasterAlerts";
   import DisasterNews from "../components/DisasterNews";
 
+  import DisasterMap from "../components/DisasterMap";
+
   function Home() {
     return (
       <main>
@@ -169,6 +171,8 @@
             <DisasterAlerts />
           </div>
         </section>
+
+        <DisasterMap />
 
         {/* DISASTER NEWS */}
         <DisasterNews />
