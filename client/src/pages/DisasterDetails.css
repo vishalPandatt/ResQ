@@ -77,6 +77,111 @@
   margin-top: 16px;
 }
 
+/* Disaster Location Map - New Styles */
+
+.details-location-section {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.details-location-heading {
+  margin-bottom: 16px;
+}
+
+.details-location-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #123b68;
+  font-size: 20px;
+  margin-bottom: 7px;
+}
+
+.details-location-heading h2 svg {
+  color: #ea580c;
+}
+
+.details-location-heading p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.details-map-wrapper {
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+  border: 1px solid #dbe3ec;
+  border-radius: 10px;
+  background: #f1f5f9;
+}
+
+.details-leaflet-map {
+  width: 100%;
+  height: 100%;
+}
+
+.details-map-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 14px;
+  padding: 13px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.details-map-footer > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #475569;
+  font-size: 12px;
+}
+
+.details-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #123b68;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.details-map-link:hover {
+  color: #ea580c;
+}
+
+.details-map-unavailable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 35px 15px;
+  color: #64748b;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+}
+
+.details-map-unavailable svg {
+  color: #ea580c;
+}
+
+.details-map-unavailable p {
+  font-size: 14px;
+}
+
+.details-map-unavailable span {
+  font-size: 12px;
+}
+
 @media (max-width: 600px) {
   .details-card {
     padding: 20px;
@@ -84,5 +189,15 @@
 
   .details-header h1 {
     font-size: 23px;
+  }
+
+  /* New map responsive styles */
+  .details-map-wrapper {
+    height: 280px;
+  }
+
+  .details-map-footer {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
