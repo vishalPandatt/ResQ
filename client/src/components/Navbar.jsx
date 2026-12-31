@@ -101,7 +101,11 @@ function Navbar() {
 
         {/* LOGO */}
         <Link to="/" className="nav-logo">
-          <ShieldCheck size={30} />
+          <img
+            src="/favicon.svg"
+            alt="ResQ Logo"
+            className="nav-logo-image"
+          />
           <span>
             Res<span>Q</span>
           </span>
